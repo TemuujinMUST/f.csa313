@@ -139,3 +139,43 @@ B1-ийн дараа "replaced return value", "replaced int return with 0", MATH
 | B2 (`pit-B2.txt`, эцсийн) | 63 / 63 | **100%** | **100%** |
 
 ![Эцсийн PIT тайлан](pit-final.png)
+
+## Хэсэг C: Гараар нэг мутант — PIT-гүйгээр
+
+### C1 — `gpa >= 3.8` → `gpa > 3.8`
+
+`scholarship()`-ийн 52-р мөрийг гараар өөрчилж (ROR, "changed conditional boundary"-тэй ижил мутаци) тестээ ажиллуулав:
+
+```java
+if (gpa > 3.8 && credits >= 15) return 100;   // эх нь: gpa >= 3.8
+```
+
+```bash
+mvn test 2>&1 | tee results/mvn-test-manual-mutant.txt
+git restore src/main      # мутацитай кодыг буцаасан, commit хийгээгүй
+```
+
+`results/mvn-test-manual-mutant.txt`:
+```
+[ERROR] Tests run: 16, Failures: 1, Errors: 0, Skipped: 0
+[ERROR]   ScholarshipCalculatorTest.scholarship_boundary_3_8_and_15:111 expected: <100> but was: <70>
+[INFO] BUILD FAILURE
+```
+
+- **Унасан тест:** `scholarship_boundary_3_8_and_15`
+- **Алдааны мөр:** `ScholarshipCalculatorTest.java:111` — `assertEquals(100, calc.scholarship(3.8, 15, false));`
+- **Тайлбар:** Голч яг 3.8 үед мутант `3.8 > 3.8 = false` болж 100%-ийн дүрмийг алгасан, дараагийн дүрмээр 70 буцаасан. B2-д нэмсэн зааг утгын тест (3.8, 15) энэ мутантыг барьсан — эхний сул багцын `assertTrue(0 <= s <= 100)` бол 70-ыг ч хүлээн авч мутант амьд үлдэх байсан (Лаб 9-ийн `> 60` алдаатай яг ижил төрөл).
+
+### C2 — Өөрийн зохиосон EQUIVALENT мутант
+
+`gpa()`-ийн switch-ийн хамгийн сүүлийн `default` салааны `break`-ийг устгах (statement deletion):
+
+```java
+case "D": total += 1; break;
+default:  break;     // эх
+default:  ;          // мутант — break устгагдсан
+```
+
+**Яагаад ямар ч тест барихгүй вэ:** `default` бол switch-ийн хамгийн сүүлийн салаа тул `break` байхгүй ч удирдлага "дараагийн case руу унах" газаргүй, шууд switch-ээс гарч давталтын дараагийн алхам руу очдог — зан төлөв ямар ч оролтод ЯГ ИЖИЛ.
+
+> Харьцуулбал: `case "D"`-ийн `break`-ийг устгавал D дүн `default` руу унах боловч `default` юу ч хийдэггүй тул энэ нь мөн equivalent; харин `case "A"`-ийн `break`-ийг устгавал A дүн `case "B"` руу унаж 4+3 = 7 нэмэх тул алагдах (тест дутуу биш, жинхэнэ согог) мутант болно.
