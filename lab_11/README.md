@@ -32,26 +32,31 @@ OS name: "mac os x", version: "26.6", arch: "aarch64", family: "mac"
 `results/pit-start.txt`:
 ```
 >> Line Coverage (for mutated classes only): 25/25 (100%)
->> Generated 71 mutations Killed 17 (24%)
->> Mutations with no coverage 0. Test strength 24%
+>> Generated 63 mutations Killed 17 (27%)
+>> Mutations with no coverage 0. Test strength 27%
 ```
+
+> **JDK-ийн тэмдэглэл:** Анх JDK 24-ээр (Homebrew-ийн default) ажиллуулахад 71 мутант гарсан. Шалтгаан нь `switch (letterGrade(s))` (String switch)-ийг javac 24 өөр байт-кодоор (нэг `lookupswitch` + 4 `equals` үсрэлт) компайлдаг бөгөөд PIT энэ хэлбэрийг шүүж чаддаггүй тул 8 нэмэлт мутант үүсгэдэг. JDK 17-ийн javac сонгодог хэлбэрээр (2 switch) компайлдаг тул PIT түүнийг шүүж, заавартай ижил **63** мутант гарна. Иймд бүх хэмжилтийг JDK 17-оор хийв:
+> ```
+> export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+> ```
 
 | Хэмжүүр | Утга |
 |---|---|
 | Line Coverage | 25/25 (100%) |
 | Branch Coverage (JaCoCo) | 38/41 (92%) |
-| Mutation Coverage | 17/71 (24%) |
-| Test Strength | 24% |
+| Mutation Coverage | 17/63 (27%) |
+| Test Strength | 27% |
 
 ### Эхний ажиглалт
 
-Line Coverage 100% гэдэг нь тестүүд кодын мөр бүрийг *ажиллуулсан* гэсэн үг боловч, Mutation Coverage ердөө 24% байгаа нь кодыг эвдсэн 71 мутантаас 54 нь ямар ч тест унагалгүй амьд үлдсэнийг харуулж байна. Өөрөөр хэлбэл тестүүд кодыг ажиллуулдаг ч `assertNotNull`, `assertTrue(0 <= x <= 100)` гэх мэт сул assertion-уудаас болж буцаасан утга буруу болсныг огт мэдэрдэггүй. Хамралт "код ажилласан уу?" гэдгийг, mutation score "тест алдааг барьж чадах уу?" гэдгийг хэмждэг тул өндөр хамралт нь тестийн чанарын баталгаа болохгүй.
+Line Coverage 100% гэдэг нь тестүүд кодын мөр бүрийг *ажиллуулсан* гэсэн үг боловч, Mutation Coverage ердөө 27% байгаа нь кодыг эвдсэн 63 мутантаас 46 нь ямар ч тест унагалгүй амьд үлдсэнийг харуулж байна. Өөрөөр хэлбэл тестүүд кодыг ажиллуулдаг ч `assertNotNull`, `assertTrue(0 <= x <= 100)` гэх мэт сул assertion-уудаас болж буцаасан утга буруу болсныг огт мэдэрдэггүй. Хамралт "код ажилласан уу?" гэдгийг, mutation score "тест алдааг барьж чадах уу?" гэдгийг хэмждэг тул өндөр хамралт нь тестийн чанарын баталгаа болохгүй.
 
 ## Хэсэг A: Амьд мутантуудын ангилал
 
-Эхний хэмжилтэд 71 мутантаас **54 нь SURVIVED** (NO_COVERAGE 0). Доорх хүснэгтэд нэг мөрийн ижил шалтгаантай мутантуудыг нэгтгэв.
+Эхний хэмжилтэд 63 мутантаас **46 нь SURVIVED** (NO_COVERAGE 0). Доорх хүснэгтэд нэг мөрийн ижил шалтгаантай мутантуудыг нэгтгэв.
 
-> **Тэмдэглэл ("replaced ... check with true/false"-ийг хэрхэн уншсан):** PIT байт-код дээр ажилладаг тул `javap -c`-ээр шалгахад "with true" нь тухайн нөхцөлт үсрэлтийг (jump) **хэзээ ч хийхгүй**, "with false" нь **үргэлж хийнэ** гэсэн утгатай. Энгийн `if (cond) return X;` дээр энэ нь эх кодын `cond`-ийг true/false болгосонтой ижил. Харин мөр 36, 48-д үсрэлтийн чиглэл эсрэг тул утгыг байт-кодоос тайлбарлав.
+> **Тэмдэглэл ("replaced ... check with true/false"-ийг хэрхэн уншсан):** PIT байт-код дээр ажилладаг тул `javap -c`-ээр шалгахад "with true" нь тухайн нөхцөлт үсрэлтийг (jump) **хэзээ ч хийхгүй**, "with false" нь **үргэлж хийнэ** гэсэн утгатай. Энгийн `if (cond) return X;` дээр энэ нь эх кодын `cond`-ийг true/false болгосонтой ижил. Харин мөр 48-ийн `||` нөхцөлд үсрэлтийн чиглэл эсрэг тул утгыг байт-кодоос тайлбарлав.
 
 | Мөр | Мутаци (PIT-ийн тайлбар) | Тоо | Ангилал | Үндэслэл | Арга хэмжээ |
 |---|---|---|---|---|---|
@@ -61,9 +66,7 @@ Line Coverage 100% гэдэг нь тестүүд кодын мөр бүрийг
 | 25 | ижил 4 төрөл (`>= 70`) | 4 | Тест дутуу | Мөр 23-тай ижил. | 75 → "C"; зааг 70 → "C", 69.99 → "D" |
 | 26 | ижил 4 төрөл (`>= 60`) | 4 | Тест дутуу | Мөр 23-тай ижил. | 65 → "D"; зааг 60 → "D", 59.99 → "F" |
 | 27 | replaced return value with "" | 1 | Тест дутуу | `""` нь `null` биш тул `assertNotNull` давна. | `assertEquals("F", letterGrade(30))` |
-| 36 | removed conditional – replaced equality check with **true** ×4 (`"A"/"B"/"C"/"D".equals(...)` үсрэлт хийгдэхгүй → case-ийн бие алгасагдана) | 4 | Тест дутуу | A/B/C/D дүн голчид нэмэгдэхгүй болж голч буурдаг ч тест зөвхөн [0, 4] мужийг шалгадаг. | `gpa({95}) == 4.0`, `gpa({85}) == 3.0`, `gpa({75}) == 2.0`, `gpa({65}) == 1.0` |
-| 36 | removed conditional – replaced equality check with **false** ×4 (`equals` шалгалтгүйгээр case руу шууд үсэрнэ) | 4 | **Equivalent** | `letterGrade` зөвхөн "A","B","C","D","F" буцаадаг бөгөөд hashCode 65–68 нь зөвхөн "A"–"D"-д таардаг тул тэр байрлалд `equals` үргэлж true — зан төлөв ЯГ ИЖИЛ. | Хасна (алах боломжгүй) |
-| 36 | Changed switch default to be first case | 1 | **Equivalent** | Default (зөвхөн "F") case "A"-ийн `equals` шалгалт руу очих боловч `"F".equals("A")` false тул яг хуучин default руу буцна — зан төлөв ижил. | Хасна (алах боломжгүй) |
+| 36 | Changed switch default to be first case (`default` → `case "A"` руу үсэрнэ) | 1 | Тест дутуу | "F" дүн голчид 0-ийн оронд 4 нэмдэг болох ч тест зөвхөн [0, 4] мужийг шалгадаг. | `assertEquals(0.0, gpa({40}))` |
 | 38 | Replaced double addition with subtraction (`total -= 3`) | 1 | Тест дутуу | `gpa({95, 85})` = 0.5 болж мужид багтсаар байна. | `assertEquals(3.0, gpa({85}))` |
 | 40 | Replaced double addition with subtraction (`total -= 1`) | 1 | Тест дутуу | `gpa({75, 65})` = 0.5 болж мужид багтсаар байна. | `assertEquals(1.0, gpa({65}))` |
 | 44 | replaced double return with 0.0d | 1 | Тест дутуу | 0.0 нь [0, 4] мужид багтдаг тул сул assertion барихгүй. | `assertEquals(3.5, gpa({95, 85}), 1e-9)` |
@@ -74,6 +77,38 @@ Line Coverage 100% гэдэг нь тестүүд кодын мөр бүрийг
 | 53 | ижил 7 төрөл (`gpa >= 3.4`, `credits >= 12`, return 70) | 7 | Тест дутуу | Мөр 52-той ижил; зааг 3.4/12 шалгагдаагүй. | `(3.4, 12) == 70`, `(3.39, 12) == 50`, `(3.4, 11) == 50` |
 | 54 | replaced int return with 0; changed conditional boundary; replaced comparison check with true; …with false | 4 | Тест дутуу | 50 ↔ 0 солигдсон ч мужид; зааг 3.0 шалгагдаагүй. | `(3.0, 5) == 50`, `(2.99, 5) == 0` |
 
-**Дүн:** 54 амьд мутант = **49 тест дутуу** + **5 equivalent** (бүгд мөр 36-д, Java-гийн `String` switch-ийн компайлер үүсгэсэн далд кодонд). Иймд хамгийн өндөр боломжит Mutation Coverage = 66/71 ≈ 93%; equivalent-уудыг хассан Test Strength 100% байх ёстой.
+**Дүн:** 46 амьд мутант бүгд **тест дутуу**; equivalent мутант олдсонгүй — мутант бүр бодит зан төлөвийг өөрчилдөг бөгөөд түүнийг барих оролт (дээрх "Арга хэмжээ") байгаа. Иймд зорилт нь Mutation Coverage 63/63 (100%).
 
 **Ажиглалт:** "changed conditional boundary" (зааг утгын тест дутуу) болон "replaced return value / int return with 0" (assertion сул) хоёр нь амьд мутантуудын дийлэнхийг бүрдүүлж байна — Лекц 11-ийн "сул assertion + зааг утгагүй" гэсэн оношлогоотой яг таарч байна.
+
+## Хэсэг B: Тестүүдээ хүчтэй болгох
+
+### B1 — Assertion-уудыг ЯГ утгын болгох
+
+Шинэ оролт нэмэлгүйгээр, байсан оролтууд дээрх сул шалгалтуудыг яг утгын `assertEquals` болгов:
+
+| Тест | Өмнө (сул) | Дараа (B1) |
+|---|---|---|
+| `letterGrade_returnsExactLetterForAllRanges` | `assertNotNull(letterGrade(95))` … | `assertEquals("A", letterGrade(95))`, 85→"B", 75→"C", 65→"D", 30→"F" |
+| `gpa_returnsExactAverage` | `assertTrue(g >= 0 && g <= 4)` | `{95,85}` → 3.5, `{75,65}` → 1.5, `{40}` → 0.0 |
+| `scholarship_returnsExactPercent` | `assertTrue(s >= 0 && s <= 100)` | `(3.9,16)`→100, `(3.5,13)`→70, `(3.1,5)`→50, `(2.0,1)`→0, зөрчилтэй→0 |
+
+`results/pit-B1.txt`:
+```
+>> Line Coverage (for mutated classes only): 25/25 (100%)
+>> Generated 63 mutations Killed 45 (71%)
+>> Mutations with no coverage 0. Test strength 71%
+```
+
+B1-ийн дараа "replaced return value", "replaced int return with 0", MATH, switch мутантууд **бүгд алагдсан** (assertion сул байсныг баталж байна). Үлдсэн 18 амьд мутант:
+- **changed conditional boundary ×13** — зааг утга (90, 80, 70, 60, 0, 100, 3.8/15, 3.4/12, 3.0, gpa 0, credits 0) тестлэгдээгүй;
+- **replaced comparison check with true ×5** — мөр 48-ийн `gpa < 0` (сөрөг голчийн тест алга), мөр 52, 53-ийн gpa/credits нөхцөлүүд (нэг нөхцөл биелж, нөгөө нь биелээгүй оролт алга).
+
+Эдгээрийг B2-ийн зааг утгын тестүүд алах ёстой.
+
+### Хэмжилтийн явц
+
+| Хэмжилт | Killed / Generated | Mutation Coverage | Test Strength |
+|---|---|---|---|
+| Эхлэл (`pit-start.txt`) | 17 / 63 | 27% | 27% |
+| B1 (`pit-B1.txt`) | 45 / 63 | 71% | 71% |
