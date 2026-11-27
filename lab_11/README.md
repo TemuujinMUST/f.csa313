@@ -106,9 +106,36 @@ B1-ийн дараа "replaced return value", "replaced int return with 0", MATH
 
 Эдгээрийг B2-ийн зааг утгын тестүүд алах ёстой.
 
+### B2 — Зааг утгын тестүүд нэмэх
+
+| Шинэ тест | Шалгах утгууд | Алах мутант (Хэсэг A-ийн мөр) |
+|---|---|---|
+| `letterGrade_boundaries_90_80_70_60` | 90→A, 89.99→B, 80→B, 79.99→C, 70→C, 69.99→D, 60→D, 59.99→F | 23–26 boundary |
+| `letterGrade_validRangeEdges_0_and_100` | 0→F, 100→A | 20 boundary ×2 |
+| `gpa_eachLetterGrade_mapsToExactPoints` | {95}→4, {85}→3, {75}→2, {65}→1, {30}→0 | 36–40 (switch-ийн үсэг бүр тусдаа) |
+| `gpa_boundaryScores_allLetters` | {90, 80, 70, 60, 59.99} → 2.0 | 23–26, 36–40 |
+| `scholarship_boundary_3_8_and_15` | (3.8, 15)→100, (3.79, 15)→70, (3.8, 14)→70 | 52 boundary ×2, true ×2 |
+| `scholarship_boundary_3_4_and_12` | (3.4, 12)→70, (3.39, 12)→50, (3.4, 11)→50 | 53 boundary ×2, true ×2 |
+| `scholarship_boundary_3_0` | (3.0, 5)→50, (2.99, 5)→0 | 54 boundary |
+| `scholarship_violation_overridesTopTier` | (3.9, 16, true)→0, (3.9, 16, false)→100 | 51 |
+| `scholarship_inputLimits_areValid` | gpa 0 → 0, gpa 4 → 100, credits 0 → 50 | 48 boundary ×2 |
+| `scholarship_negativeGpa_throws` | gpa −0.1 → exception | 48 "replaced comparison check with true" (`gpa < 0`) |
+
+`results/pit-B2.txt` (эцсийн):
+```
+>> Line Coverage (for mutated classes only): 25/25 (100%)
+>> Generated 63 mutations Killed 63 (100%)
+>> Mutations with no coverage 0. Test strength 100%
+```
+
+Хэсэг A-д "тест дутуу" гэж ангилсан 46 мутант бүгд алагдсан нь ангилал зөв байсныг баталж байна (equivalent мутант байгаагүй тул Test Strength 100%).
+
 ### Хэмжилтийн явц
 
 | Хэмжилт | Killed / Generated | Mutation Coverage | Test Strength |
 |---|---|---|---|
 | Эхлэл (`pit-start.txt`) | 17 / 63 | 27% | 27% |
 | B1 (`pit-B1.txt`) | 45 / 63 | 71% | 71% |
+| B2 (`pit-B2.txt`, эцсийн) | 63 / 63 | **100%** | **100%** |
+
+![Эцсийн PIT тайлан](pit-final.png)
