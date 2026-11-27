@@ -10,7 +10,7 @@ Java(TM) SE Runtime Environment (build 17+35-LTS-2724)
 Java HotSpot(TM) 64-Bit Server VM (build 17+35-LTS-2724, mixed mode, sharing)
 ```
 
-## maven --version
+## mvn --version
 ```
 Apache Maven 3.9.10 (5f519b97e944483d878815739f519b2eade0a91d)
 Maven home: /opt/homebrew/Cellar/maven/3.9.10/libexec
