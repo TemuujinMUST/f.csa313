@@ -133,3 +133,48 @@ mvn test -Dtest=ExplorerTest 2>&1 | tee results/checker-bug.txt
 ### Яагаад Хэсэг B-ийн тестүүд үүнийг алдсан бэ
 
 Хачирхалтай нь сөрөг жишээний дараалал яг Хэсэг B-ийн `ready_turnCrank_lastOne_dispensesGoesToSoldOut` тесттэй **ижил** (1 бохьтой машин, `insertCoin`, `turnCrank`) — тест энэ замыг ажиллуулсан ч ногоон гарсан. Учир нь тэр тестийн oracle зөвхөн очих төлөв (SOLD_OUT), буцаах утга (true), `gumballs` (0), `dispensed` (1)-ийг шалгадаг бөгөөд эдгээр нь бүгд зөв; буруу утга нь oracle-д ороогүй `hasCoin` талбарт нуугдсан байна. Мөн SOLD_OUT төлөвийн 4 тест (10–13) тэр төлөвт `new GumballMachine(0)`-ээр (`hasCoin=false`) ордог тул "зоос хэвээр SOLD_OUT"-д ороод цааш `refill` хийгдэх (IDLE мөртлөө `hasCoin=true`) гэх мэт өөр түүхтэй замуудыг хэзээ ч туршаагүй. Шилжилтийн хамралт "шилжилт бүрийг нэг удаа дайрсан уу" гэдгийг л хэмждэг бол checker нь инвариантыг *бүх* богино дарааллын *бүх* эцсийн төлөвт шалгадаг тул oracle-ийн цоорхой ч, түүхээс хамаарах алдаа ч түүнээс зугтаж чадахгүй.
+
+## Хэсэг D: Алдааг засах ба дахин баталгаажуулах
+
+### Алдааг олох
+
+Сөрөг жишээ: 1 бохьтой машинд `insertCoin` → `turnCrank` хийхэд машин SOLD_OUT болсон ч `hasCoin=true` хэвээр үлдэв. Өөрөөр хэлбэл **`hasCoin` талбар SOLD_OUT руу шилжих үед "мартагдсан"**. `GumballMachine.turnCrank()`-ийг харахад `gumballs > 0` салаа (→ IDLE) `hasCoin = false` хийдэг, харин `else` салаа (→ SOLD_OUT) зөвхөн `state`-ийг өөрчлөөд `hasCoin`-ийг цэвэрлэдэггүй:
+
+```java
+if (gumballs > 0) {
+    hasCoin = false;          // IDLE салаа: зоос зарцуулагдана
+    state = State.IDLE;
+} else {
+    state = State.SOLD_OUT;   // SOLD_OUT салаа: hasCoin = false МАРТАГДСАН
+}
+```
+
+Үүний үр дагавар цааш тархдаг: зоостой SOLD_OUT-д `refill` хийвэл машин IDLE болсон ч `hasCoin=true` хэвээр үлдэж, I3 дахин зөрчигдөнө — тиймээс урт (гүн 3–5) дараалалд зөрчил олон болж байна.
+
+### D1: Регресс тест (засварын өмнө — УЛААН)
+
+Сөрөг жишээг `GumballMachineTest`-д энгийн JUnit тест болгож нэмэв:
+
+```java
+@Test // эхний бохь = 1, [insertCoin, turnCrank] -> SOLD_OUT байхад hasCoin=true (I3 зөрчил)
+void regression_lastGumballSold_coinMustNotRemain_I3() {
+    GumballMachine m = new GumballMachine(1);
+    m.insertCoin();
+    m.turnCrank();
+    assertEquals(State.SOLD_OUT, m.getState());
+    assertFalse(m.hasCoin(), "I3: SOLD_OUT төлөвт зоос үлдэх ёсгүй (hasCoin <=> state == READY)");
+}
+```
+
+```
+mvn test -Dtest=GumballMachineTest 2>&1 | tee results/mvn-test-regression-red.txt
+```
+
+`results/mvn-test-regression-red.txt`:
+```
+[ERROR]   GumballMachineTest.regression_lastGumballSold_coinMustNotRemain_I3:181 I3: SOLD_OUT төлөвт зоос үлдэх ёсгүй (hasCoin <=> state == READY) ==> expected: <false> but was: <true>
+[ERROR] Tests run: 17, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+```
+
+17 тестээс 16 (Хэсэг B-ийнх) ногоон, зөвхөн шинэ регресс тест **улаан** — алдааг засахаас өмнө тест үүнийг барьж байгааг батлав.
