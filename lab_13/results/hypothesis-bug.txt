@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/user/Documents/ШУТИС/Lesson/4A/Программ хангамжийн чанарын баталгаа ба туршилт/lab/f.csa313/lab_13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 18 items
+
+tests_hypothesis/test_properties.py ..............F...                   [100%]
+
+=================================== FAILURES ===================================
+__________________ test_total_score_rejects_lab_out_of_range ___________________
+
+    @given(att=valid(*SPEC["att"]), lab=invalid(*SPEC["lab"]),
+>          quiz1=valid(*SPEC["quiz1"]), quiz2=valid(*SPEC["quiz2"]),
+                   ^^^
+           exam=valid(*SPEC["exam"]))
+
+tests_hypothesis/test_properties.py:188: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+att = 0, lab = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @given(att=valid(*SPEC["att"]), lab=invalid(*SPEC["lab"]),
+           quiz1=valid(*SPEC["quiz1"]), quiz2=valid(*SPEC["quiz2"]),
+           exam=valid(*SPEC["exam"]))
+    def test_total_score_rejects_lab_out_of_range(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_lab_out_of_range(
+E           # The test always failed when commented parts were varied together.
+E           att=0,  # or any other generated value
+E           lab=41,
+E           quiz1=0,  # or any other generated value
+E           quiz2=0,  # or any other generated value
+E           exam=0,  # or any other generated value
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /Users/user/Documents/ШУТИС/Lesson/4A/Программ хангамжийн чанарын баталгаа ба туршилт/lab/f.csa313/lab_13/calc.py:64
+
+tests_hypothesis/test_properties.py:191: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-15--7df3efbe.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_lab_out_of_range
+========================= 1 failed, 17 passed in 1.39s =========================
