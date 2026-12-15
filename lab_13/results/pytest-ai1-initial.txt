@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/user/Documents/ШУТИС/Lesson/4A/Программ хангамжийн чанарын баталгаа ба туршилт/lab/f.csa313/lab_13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 58 items
+
+tests_ai1/test_calc.py ................................................. [ 84%]
+..F......                                                                [100%]
+
+=================================== FAILURES ===================================
+______________ test_total_score_field_out_of_range_raises[lab-41] ______________
+
+field = 'lab', value = 41
+
+    @pytest.mark.parametrize(
+        "field, value",
+        [
+            ("att", -1), ("att", 11),
+            ("lab", -1), ("lab", 41),
+            ("quiz1", -1), ("quiz1", 11),
+            ("quiz2", -1), ("quiz2", 11),
+            ("exam", -1), ("exam", 31),
+        ],
+    )
+    def test_total_score_field_out_of_range_raises(field, value):
+        """Нэг талбарыг заагаас яг 1-ээр гаргаж, бусдыг хүчинтэй үлдээнэ."""
+        args = dict(VALID, **{field: value})
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:144: Failed
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_field_out_of_range_raises[lab-41]
+========================= 1 failed, 57 passed in 0.21s =========================

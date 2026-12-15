@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/user/Documents/ШУТИС/Lesson/4A/Программ хангамжийн чанарын баталгаа ба туршилт/lab/f.csa313/lab_13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 76 items
+
+tests_ai1/test_calc.py ................................................. [ 64%]
+..x......                                                                [ 76%]
+tests_ai1/test_calc_iter1.py xxx...............                          [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.0-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-after.json
+======================== 72 passed, 4 xfailed in 0.19s =========================

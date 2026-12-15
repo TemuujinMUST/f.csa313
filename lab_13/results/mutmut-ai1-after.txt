@@ -1,0 +1,40 @@
+# mutmut 3.10.0 — suite: tests_ai1/  (pyproject: pytest_add_cli_args_test_selection = ["tests_ai1/"])
+$ mutmut run
+107/107  🎉 99 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0
+75.10 mutations/second
+
+$ mutmut results   # (survived only)
+    calc.x_gpa__mutmut_2: survived
+    calc.x_gpa__mutmut_3: survived
+    calc.x_gpa__mutmut_4: survived
+    calc.x_gpa__mutmut_5: survived
+    calc.x_scholarship__mutmut_9: survived
+    calc.x_scholarship__mutmut_10: survived
+    calc.x_scholarship__mutmut_11: survived
+    calc.x_scholarship__mutmut_12: survived
+
+$ mutmut show <survivor>   # diffs
+## calc.x_gpa__mutmut_2
+-        raise ValueError("Дүнгүй голч бодох боломжгүй")
++        raise ValueError(None)
+## calc.x_gpa__mutmut_3
+-        raise ValueError("Дүнгүй голч бодох боломжгүй")
++        raise ValueError("XXДүнгүй голч бодох боломжгүйXX")
+## calc.x_gpa__mutmut_4
+-        raise ValueError("Дүнгүй голч бодох боломжгүй")
++        raise ValueError("дүнгүй голч бодох боломжгүй")
+## calc.x_gpa__mutmut_5
+-        raise ValueError("Дүнгүй голч бодох боломжгүй")
++        raise ValueError("ДҮНГҮЙ ГОЛЧ БОДОХ БОЛОМЖГҮЙ")
+## calc.x_scholarship__mutmut_9
+-        raise ValueError("Буруу оролт")
++        raise ValueError(None)
+## calc.x_scholarship__mutmut_10
+-        raise ValueError("Буруу оролт")
++        raise ValueError("XXБуруу оролтXX")
+## calc.x_scholarship__mutmut_11
+-        raise ValueError("Буруу оролт")
++        raise ValueError("буруу оролт")
+## calc.x_scholarship__mutmut_12
+-        raise ValueError("Буруу оролт")
++        raise ValueError("БУРУУ ОРОЛТ")
