@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/user/Documents/ШУТИС/Lesson/4A/Программ хангамжийн чанарын баталгаа ба туршилт/lab/f.csa313/lab_13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 52 items
+
+tests_ai2/test_calc.py .............................................F... [ 94%]
+...                                                                      [100%]
+
+=================================== FAILURES ===================================
+____ test_total_score_rejects_components_outside_specified_ranges[scores3] _____
+
+scores = (0, 40.01, 0, 0, 0)
+
+    @pytest.mark.parametrize(
+        "scores",
+        [
+            (-0.01, 0, 0, 0, 0),  # attendance below 0
+            (10.01, 0, 0, 0, 0),  # attendance above 10
+            (0, -0.01, 0, 0, 0),  # lab below 0
+            (0, 40.01, 0, 0, 0),  # lab above the specified maximum of 40
+            (0, 0, -0.01, 0, 0),  # quiz 1 below 0
+            (0, 0, 10.01, 0, 0),  # quiz 1 above 10
+            (0, 0, 0, -0.01, 0),  # quiz 2 below 0
+            (0, 0, 0, 10.01, 0),  # quiz 2 above 10
+            (0, 0, 0, 0, -0.01),  # exam below 0
+            (0, 0, 0, 0, 30.01),  # exam above 30
+        ],
+    )
+    def test_total_score_rejects_components_outside_specified_ranges(scores):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:141: Failed
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_components_outside_specified_ranges[scores3]
+========================= 1 failed, 51 passed in 0.20s =========================

@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/user/Documents/ШУТИС/Lesson/4A/Программ хангамжийн чанарын баталгаа ба туршилт/lab/f.csa313/lab_13
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, cov-7.1.0, hypothesis-6.170.36
+collected 56 items
+
+tests_ai2/test_calc.py .............................................x... [ 87%]
+...                                                                      [ 92%]
+tests_ai2/test_calc_iter1.py .FF.                                        [100%]
+
+=================================== FAILURES ===================================
+_ test_total_score_rejects_lab_above_specified_upper_boundary[just-above-spec-limit] _
+
+lab = 40.01
+
+    @pytest.mark.parametrize(
+        "lab",
+        [
+            pytest.param(40.01, id="just-above-spec-limit"),
+            # These values also distinguish the reported >50 / >=50 / >51 mutants.
+            pytest.param(50, id="at-reported-50-boundary"),
+            pytest.param(51, id="at-reported-51-boundary"),
+        ],
+    )
+    def test_total_score_rejects_lab_above_specified_upper_boundary(lab):
+        """Every lab score greater than the specified maximum of 40 is invalid."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc_iter1.py:29: Failed
+_ test_total_score_rejects_lab_above_specified_upper_boundary[at-reported-50-boundary] _
+
+lab = 50
+
+    @pytest.mark.parametrize(
+        "lab",
+        [
+            pytest.param(40.01, id="just-above-spec-limit"),
+            # These values also distinguish the reported >50 / >=50 / >51 mutants.
+            pytest.param(50, id="at-reported-50-boundary"),
+            pytest.param(51, id="at-reported-51-boundary"),
+        ],
+    )
+    def test_total_score_rejects_lab_above_specified_upper_boundary(lab):
+        """Every lab score greater than the specified maximum of 40 is invalid."""
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc_iter1.py:29: Failed
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc_iter1.py::test_total_score_rejects_lab_above_specified_upper_boundary[just-above-spec-limit]
+FAILED tests_ai2/test_calc_iter1.py::test_total_score_rejects_lab_above_specified_upper_boundary[at-reported-50-boundary]
+=================== 2 failed, 53 passed, 1 xfailed in 0.17s ====================
