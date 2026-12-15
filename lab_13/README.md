@@ -160,3 +160,39 @@ E               .../lab_13/calc.py:64
 - Үр дагавар: спекийн *«Буцаах утга ҮРГЭЛЖ 0-100 хооронд»* гэсэн инвариант ч зөрчигдөнө — жишээ нь `total_score(10, 50, 10, 10, 30) == 110`.
 
 **Ногоон шинж нь алдаагүйн баталгаа биш.** №12 `test_total_score_in_range_for_valid_inputs` («үр дүн 0–100») ногоон гарсан. Учир нь оролтыг спекийн мужаас (лаб 0..40) үүсгэсэн тул `40 < lab ≤ 50` муж хэзээ ч үүсгэгдэхгүй. Энэ нь багшийн хэмжилттэй ижил дүгнэлт: шинж чанар хэр сайн болох нь **оролтын стратеги** алдаатай мужийг хамарч байгаа эсэхээс шууд хамаарна. Мөн Pynguin 100% хамралттай байсан ч энэ алдааг олоогүй бол Hypothesis спекээс бичсэн oracle (`ValueError` гарах ЁСТОЙ) ба заагийн хажуугийн оролтын ачаар олсон.
+
+### B2: Сөрөг жишээг тогтоох — `@example` + `xfail(strict=True)`
+
+```python
+@pytest.mark.xfail(
+    strict=True,
+    reason="calc.py алдаа: total_score лабын дээд зааг 50 (спек 0-40) — "
+    "lab=41 үед ValueError шидэхгүй, 41 буцаана",
+)
+@given(att=valid(*SPEC["att"]), lab=invalid(*SPEC["lab"]), ...)
+@example(att=0, lab=41, quiz1=0, quiz2=0, exam=0)
+def test_total_score_rejects_lab_out_of_range(att, lab, quiz1, quiz2, exam):
+    with pytest.raises(ValueError):
+        calc.total_score(att, lab, quiz1, quiz2, exam)
+```
+
+- **`@example`** — Hypothesis тест бүрийн эхэнд тодорхой жишээг үргэлж ажиллуулдаг тул `.hypothesis/` сангүй шинэ clone дээр ч алдаа 100% давтагдана. Шалгасан: санг устгаж 10 удаа ажиллуулахад 10/10 `17 passed, 1 xfailed`.
+- **`strict=True`** — алдаа засагдвал (XPASS) тест улаан болж, xfail-ийг арилгахыг сануулна.
+
+```bash
+pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term-missing \
+       --cov-report=json:results/cov-hypothesis.json 2>&1 | tee results/pytest-hypothesis.txt
+python covpct.py results/cov-hypothesis.json 2>&1 | tee results/covpct-hypothesis.txt
+```
+
+| Хэмжүүр | Утга | Эх файл |
+|---|---|---|
+| Шинж чанар | 18 | `tests_hypothesis/test_properties.py` |
+| pytest | **17 passed, 1 xfailed** | `results/pytest-hypothesis.txt` |
+| Line % | **37/39 = 94.9%** | `results/cov-hypothesis.json` → `results/covpct-hypothesis.txt` |
+| Branch % | **28/30 = 93.3%** | `results/cov-hypothesis.json` → `results/covpct-hypothesis.txt` |
+| Missing | `calc.py` мөр 41, 63 | `results/pytest-hypothesis.txt` |
+
+**Дутуу мөрүүдийн тайлбар:**
+- **Мөр 41** (`gpa([])` → `ValueError`): хоосон жагсаалт нь ганц тодорхой тохиолдол тул санамсаргүй үүсгэлтэд тохиромжгүй, шинж чанар болгож бичээгүй. Бүх gpa шинж `min_size=1` жагсаалт үүсгэдэг.
+- **Мөр 63** (`raise ValueError("Лаб 0-40 хооронд")`): B1-д энэ мөр хамрагдаж байсан. Гэхдээ `@example` унахад Hypothesis санамсаргүй үүсгэлт хийлгүй тэр даруй алдааг мэдээлдэг (шалгасан: унасан `@example`-тэй туршилтын тест 1 л удаа дуудагдсан). Тиймээс xfail болсон лабын шинж `lab = -5` эсвэл `lab = 60` зэрэг утгыг үүсгэхээ больсон. Лабын доод/дээд хүчингүй утгыг өгдөг өөр шинж байхгүй тул мөр 63 хамрагдаагүй. Энэ нь сонирхолтой зөрчил: **алдааг ОЛСОН** багцын хамралт **алдааг олоогүй** Pynguin-ийнхоос (100%) бага байна. Хамралтын тоо алдаа илрүүлэх чадварыг хэмждэггүйн бас нэг жишээ.

@@ -12,7 +12,7 @@ Oracle = calc.py-гийн толгойн тайлбар (СПЕЦИФИКАЦИ)
 import math
 
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -191,6 +191,14 @@ def test_total_score_rejects_att_out_of_range(att, lab, quiz1, quiz2, exam):
         calc.total_score(att, lab, quiz1, quiz2, exam)
 
 
+# B2: Hypothesis-ийн олсон (хумисан) сөрөг жишээг @example-ээр ТОГТООВ — .hypothesis/
+# сан gitignore-д тул шинэ clone дээр санамсаргүй үүсгэлт түүнийг дахин олохгүй байж болно.
+# strict=True: calc.py засагдвал (lab > 40) тест XPASS болж УЛААН болно.
+@pytest.mark.xfail(
+    strict=True,
+    reason="calc.py алдаа: total_score лабын дээд зааг 50 (спек 0-40) — "
+    "lab=41 үед ValueError шидэхгүй, 41 буцаана",
+)
 @given(
     att=valid(*SPEC["att"]),
     lab=invalid(*SPEC["lab"]),
@@ -198,6 +206,7 @@ def test_total_score_rejects_att_out_of_range(att, lab, quiz1, quiz2, exam):
     quiz2=valid(*SPEC["quiz2"]),
     exam=valid(*SPEC["exam"]),
 )
+@example(att=0, lab=41, quiz1=0, quiz2=0, exam=0)
 def test_total_score_rejects_lab_out_of_range(att, lab, quiz1, quiz2, exam):
     with pytest.raises(ValueError):
         calc.total_score(att, lab, quiz1, quiz2, exam)
