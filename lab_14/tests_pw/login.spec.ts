@@ -14,5 +14,17 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+// Ажил 3: AI-ийн санал болгосон (self-healing) локатор — prompts/ajil3.md, нэр дэвшигч #1 (итгэлцэл 0.95)
+//   DEMO=demo-v2.html npx playwright test -g self-healing
+test(`self-healing (AI) локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.locator('button[type="submit"]:has-text("Нэвтрэх")').click();
+});
+
+// Ажил 3: семантик локатор (урьдчилан сэргийлэлт) — v1, v2 хоёуланд ажиллах ёстой
+//   npx playwright test -g семантик
+//   DEMO=demo-v2.html npx playwright test -g семантик
+test(`семантик локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.getByRole('button', { name: 'Нэвтрэх' }).click();
+});
