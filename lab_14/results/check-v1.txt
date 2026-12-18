@@ -1,0 +1,18 @@
+Файл: users-v1.csv
+Өгөгдлийн мөр: 20 (толгой мөр = 1, өгөгдөл 2-оос эхэлнэ)
+
+Мөр 7: email=hiroshi.tanabe@example.jp — домэйн example.jp нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 8: email=yuki.morikawa@example.jp — домэйн example.jp нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 9: email=lena.hoffmann@example.de — домэйн example.de нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 10: email=jonas.becker@example.de — домэйн example.de нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 11: email=meilin.zhao@example.cn — домэйн example.cn нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 12: email=wei.chen@example.cn — домэйн example.cn нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 13: email=jiwoo.park@example.kr — домэйн example.kr нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 14: email=seoyeon.kim@example.kr — домэйн example.kr нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 17: email=sophie.laurent@example.fr — домэйн example.fr нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 18: email=lucas.moreau@example.fr — домэйн example.fr нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 19: email=ivan.petrov@example.ru — домэйн example.ru нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 20: email=olivia.grant@example.co.uk — домэйн example.co.uk нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+Мөр 21: email=arjun.mehta@example.in — домэйн example.in нөөцлөгдсөн биш (бодит эзэнтэй байж болзошгүй, PII эрсдэл)
+
+ДҮН: 13 асуудал олдлоо
