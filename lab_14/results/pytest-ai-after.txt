@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/Documents/ШУТИС/Lesson/4A/Программ хангамжийн чанарын баталгаа ба туршилт/lab/f.csa313/lab_14/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/user/Documents/ШУТИС/Lesson/4A/Программ хангамжийн чанарын баталгаа ба туршилт/lab/f.csa313/lab_14
+configfile: pyproject.toml
+collecting ... collected 32 items
+
+tests_ai/test_validators.py::test_all_rules_satisfied_returns_true[a@b.co] PASSED [  3%]
+tests_ai/test_validators.py::test_all_rules_satisfied_returns_true[user@example.com] PASSED [  6%]
+tests_ai/test_validators.py::test_all_rules_satisfied_returns_true[first.last@example.com] PASSED [  9%]
+tests_ai/test_validators.py::test_all_rules_satisfied_returns_true[user@mail.example.com] PASSED [ 12%]
+tests_ai/test_validators.py::test_all_rules_satisfied_returns_true[user@nottest.com] PASSED [ 15%]
+tests_ai/test_validators.py::test_rule1_no_at_sign_returns_false[userexample.com] PASSED [ 18%]
+tests_ai/test_validators.py::test_rule1_no_at_sign_returns_false[] PASSED [ 21%]
+tests_ai/test_validators.py::test_rule1_more_than_one_at_sign_returns_false[a@@b.com] PASSED [ 25%]
+tests_ai/test_validators.py::test_rule1_more_than_one_at_sign_returns_false[a@b@c.com] PASSED [ 28%]
+tests_ai/test_validators.py::test_rule1_more_than_one_at_sign_returns_false[a@b.com@c.com] PASSED [ 31%]
+tests_ai/test_validators.py::test_rule2_no_dot_after_at_returns_false[user@examplecom] PASSED [ 34%]
+tests_ai/test_validators.py::test_rule2_no_dot_after_at_returns_false[first.last@localhost] PASSED [ 37%]
+tests_ai/test_validators.py::test_rule2_no_dot_after_at_returns_false[user@] PASSED [ 40%]
+tests_ai/test_validators.py::test_rule2_dot_only_without_domain_name_returns_true_by_literal_spec PASSED [ 43%]
+tests_ai/test_validators.py::test_rule3_empty_local_part_returns_false PASSED [ 46%]
+tests_ai/test_validators.py::test_rule3_single_char_local_part_returns_true PASSED [ 50%]
+tests_ai/test_validators.py::test_rule4_test_com_domain_returns_false PASSED [ 53%]
+tests_ai/test_validators.py::test_rule4_test_com_domain_uppercase_returns_false PASSED [ 56%]
+tests_ai/test_validators.py::test_rule4_other_domain_containing_test_returns_true PASSED [ 59%]
+tests_ai/test_validators.py::test_weak_when_length_less_than_8[] PASSED  [ 62%]
+tests_ai/test_validators.py::test_weak_when_length_less_than_8[a1] PASSED [ 65%]
+tests_ai/test_validators.py::test_weak_when_length_less_than_8[abc1234] PASSED [ 68%]
+tests_ai/test_validators.py::test_weak_when_length_less_than_8[abcdefg] PASSED [ 71%]
+tests_ai/test_validators.py::test_weak_when_length_less_than_8[1234567] PASSED [ 75%]
+tests_ai/test_validators.py::test_medium_when_length_8_or_more_but_digit_or_letter_missing[abcdefgh] PASSED [ 78%]
+tests_ai/test_validators.py::test_medium_when_length_8_or_more_but_digit_or_letter_missing[12345678] PASSED [ 81%]
+tests_ai/test_validators.py::test_medium_when_length_8_or_more_but_digit_or_letter_missing[!!!!!!!!] PASSED [ 84%]
+tests_ai/test_validators.py::test_medium_when_length_8_or_more_but_digit_or_letter_missing[abcdefghijklmnop] PASSED [ 87%]
+tests_ai/test_validators.py::test_strong_when_length_8_or_more_with_digit_and_letter[abcdefg1] PASSED [ 90%]
+tests_ai/test_validators.py::test_strong_when_length_8_or_more_with_digit_and_letter[1234567a] PASSED [ 93%]
+tests_ai/test_validators.py::test_strong_when_length_8_or_more_with_digit_and_letter[Passw0rd!] PASSED [ 96%]
+tests_ai/test_validators.py::test_strong_when_length_8_or_more_with_digit_and_letter[\u043d\u0443\u0443\u0446\u04af\u04331234] PASSED [100%]
+
+============================== 32 passed in 0.03s ==============================

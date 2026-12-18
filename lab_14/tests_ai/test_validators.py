@@ -61,10 +61,12 @@ def test_rule2_no_dot_after_at_returns_false(email):
     assert is_valid_email(email) is False
 
 
-def test_rule2_dot_only_without_domain_name_returns_false():
-    # Тодорхойгүй: "b.co г.м" жишээнээс '.'-ийн өмнө домэйны нэр байх ёстой
-    # гэж тайлбарлав — ".com" нь домэйн биш.
-    assert is_valid_email("a@.com") is False
+def test_rule2_dot_only_without_domain_name_returns_true_by_literal_spec():
+    # Спецификаци тодорхойгүй. AI анх "b.co г.м" жишээнээс '.'-ийн өмнө домэйны
+    # нэр байх ёстой гэж тайлбарлаад False гэж бичсэн. Дүрэм 2 нь зөвхөн
+    # "'@'-ийн ДАРААХ хэсэгт дор хаяж нэг '.'" гэсэн ба ".com"-д '.' бий —
+    # дүрмийг үгчлэн мөрдөж True гэж засав ("г.м" нь жишээ, нэмэлт дүрэм биш).
+    assert is_valid_email("a@.com") is True
 
 
 # ---------------------------------------------------------------------------
